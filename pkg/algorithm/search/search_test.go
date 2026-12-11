@@ -53,3 +53,27 @@ func TestBinarySearch(t *testing.T) {
 	}
 
 }
+
+// TestBinarySearchWeightRanges checks that every selector from 0 to the total
+// weight minus one lands on the index that owns it: weights [1, 9] give the
+// first index exactly one selector and the second nine, whichever way round.
+func TestBinarySearchWeightRanges(t *testing.T) {
+	for _, weights := range [][]uint64{{1, 9}, {9, 1}, {1, 1}, {5, 0, 5}} {
+		arrayObj := make([]uint64, 0, len(weights))
+		var total uint64
+		for _, w := range weights {
+			total += w
+			arrayObj = append(arrayObj, total)
+		}
+		slice := &IntArray{array: arrayObj}
+		got := make([]int, len(weights))
+		for selector := uint64(0); selector < total; selector++ {
+			got[BinarySearch(slice, selector)]++
+		}
+		for i, w := range weights {
+			if uint64(got[i]) != w {
+				t.Fatalf("weights %v: index %d selected %d times, want %d", weights, i, got[i], w)
+			}
+		}
+	}
+}

@@ -41,11 +41,13 @@ func selectLoop(weightedIndexes SearchableSlice, selector uint64) int {
 		if midp != 0 {
 			midval1 = weightedIndexes.GetValue(midp - 1)
 		}
-		if selector <= midval && selector > midval1 {
+		if selector < midval && selector >= midval1 {
 			return midp
 		}
 
-		if midval < selector {
+		// A weight of 0 makes a bucket with no selector of its own: moving
+		// right on equality skips it instead of crediting the bucket before.
+		if midval <= selector {
 			lowp = midp + 1
 		} else {
 			highp = midp - 1

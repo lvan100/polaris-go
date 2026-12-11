@@ -240,8 +240,6 @@ func (c *CommonInstancesRequest) InitByGetOneRequest(request *model.GetOneInstan
 	srcService := request.SourceService
 	c.Trigger.EnableDstInstances = true
 	c.Trigger.EnableDstRoute = true
-	c.Trigger.EnableDstLane = true
-	c.Trigger.EnableNearbyRoute = true
 	if nil != srcService {
 		c.HasSrcService = true
 		c.SrcService.Namespace = srcService.Namespace
@@ -249,7 +247,6 @@ func (c *CommonInstancesRequest) InitByGetOneRequest(request *model.GetOneInstan
 		c.RouteInfo.SourceService = srcService
 		if len(srcService.Namespace) > 0 && len(srcService.Service) > 0 {
 			c.Trigger.EnableSrcRoute = true
-			c.Trigger.EnableSrcLane = true
 		}
 	}
 	c.Criteria.HashKey = request.HashKey
@@ -299,8 +296,6 @@ func (c *CommonInstancesRequest) InitByProcessRoutersRequest(
 	srcService := request.SourceService
 	c.Trigger.EnableDstInstances = false
 	c.Trigger.EnableDstRoute = true
-	c.Trigger.EnableDstLane = true
-	c.Trigger.EnableNearbyRoute = true
 	if !srcService.IsEmpty() {
 		c.HasSrcService = true
 		c.SrcService.Namespace = srcService.Namespace
@@ -308,7 +303,6 @@ func (c *CommonInstancesRequest) InitByProcessRoutersRequest(
 		c.RouteInfo.SourceService = &srcService
 		if srcService.HasService() {
 			c.Trigger.EnableSrcRoute = true
-			c.Trigger.EnableSrcLane = true
 		}
 	}
 	c.CallResult.APIName = model.ApiProcessRouters
@@ -330,8 +324,6 @@ func (c *CommonInstancesRequest) InitByGetMultiRequest(request *model.GetInstanc
 	srcService := request.SourceService
 	c.Trigger.EnableDstInstances = true
 	c.Trigger.EnableDstRoute = true
-	c.Trigger.EnableDstLane = true
-	c.Trigger.EnableNearbyRoute = true
 	if !srcService.IsEmpty() {
 		c.HasSrcService = true
 		c.SrcService.Namespace = srcService.Namespace
@@ -339,7 +331,6 @@ func (c *CommonInstancesRequest) InitByGetMultiRequest(request *model.GetInstanc
 		c.RouteInfo.SourceService = srcService
 		if srcService.HasService() {
 			c.Trigger.EnableSrcRoute = true
-			c.Trigger.EnableSrcLane = true
 		}
 	}
 	c.CallResult.APIName = model.ApiGetInstances
@@ -370,8 +361,6 @@ func (c *CommonInstancesRequest) RefreshByRedirect(redirectedService *model.Serv
 	c.DstService.Service = redirectedService.Service
 	c.Trigger.EnableDstInstances = true
 	c.Trigger.EnableDstRoute = true
-	c.Trigger.EnableDstLane = true
-	c.Trigger.EnableNearbyRoute = true
 	c.RouteInfo.DestRouteRule = nil
 	c.RouteInfo.DestLaneRule = nil
 	c.DstInstances = nil
